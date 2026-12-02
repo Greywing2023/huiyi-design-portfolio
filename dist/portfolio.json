@@ -8,22 +8,60 @@
     "phone": "15067535396"
   },
   "experiences": [
-    { "type": "education", "period": "2025.09 — 2026.10", "organization": "英国提赛德大学", "role": "3D 游戏艺术硕士" },
-    { "type": "education", "period": "2020.06 — 2024.02", "organization": "新南威尔士大学", "role": "设计本科" },
-    { "type": "internship", "period": "2025.06 — 2025.08", "organization": "杭州蓝比星科技有限公司", "role": "设计师助理" },
-    { "type": "internship", "period": "2025.03 — 2025.06", "organization": "杭州每日给力科技有限公司", "role": "2D 角色形象设计" },
-    { "type": "internship", "period": "2024.01 — 2024.09", "organization": "浙江秀和传媒集团有限公司", "role": "开发组策划" }
+    {
+      "type": "education",
+      "period": "2025.09 — 2026.10",
+      "organization": "英国提赛德大学",
+      "role": "3D 游戏艺术硕士"
+    },
+    {
+      "type": "education",
+      "period": "2020.06 — 2024.02",
+      "organization": "新南威尔士大学",
+      "role": "设计本科"
+    },
+    {
+      "type": "internship",
+      "period": "2025.06 — 2025.08",
+      "organization": "杭州蓝比星科技有限公司",
+      "role": "设计师助理"
+    },
+    {
+      "type": "internship",
+      "period": "2025.03 — 2025.06",
+      "organization": "杭州每日给力科技有限公司",
+      "role": "2D 角色形象设计"
+    },
+    {
+      "type": "internship",
+      "period": "2024.01 — 2024.09",
+      "organization": "浙江秀和传媒集团有限公司",
+      "role": "开发组策划"
+    }
   ],
   "games": [
-    { "title": "黑神话：悟空", "playtime": "120+ 小时", "note": "全成就通关" },
-    { "title": "永劫无间", "playtime": "400+ 小时", "note": "" }
+    {
+      "title": "黑神话：悟空",
+      "playtime": "120+ 小时",
+      "note": "全成就通关"
+    },
+    {
+      "title": "永劫无间",
+      "playtime": "400+ 小时",
+      "note": ""
+    },
+    {
+      "title": "空洞骑士",
+      "playtime": "80+ 小时",
+      "note": "通关"
+    }
   ],
   "projects": [
     {
-      "id": "game-ui",
-      "title": "UI设计项目",
-      "category": "ui",
-      "summary": "用于展示界面方案、交互流程与视觉规范。",
+      "id": "cyberpunk-noodle",
+      "title": "赛博朋克拉面店",
+      "category": "3d",
+      "summary": "3D游戏场景作品，展示空间搭建、材质表现与氛围灯光。",
       "role": "",
       "tools": "",
       "background": "",
@@ -34,23 +72,99 @@
       "demo": ""
     },
     {
-      "id": "environment-art",
-      "title": "3D游戏项目",
+      "id": "battlefield-ruins",
+      "title": "战场遗迹",
       "category": "3d",
-      "summary": "用于展示场景搭建、材质与光照。",
+      "summary": "3D场景设计，呈现战场环境、地表材质与场景叙事。",
       "role": "",
       "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
       "cover": "",
       "gallery": [],
       "demo": ""
     },
     {
-      "id": "visual-development",
-      "title": "其他项目",
-      "category": "2d",
-      "summary": "用于展示角色、服饰与道具的设计过程。",
+      "id": "abandoned-church",
+      "title": "西式废弃教堂",
+      "category": "3d",
+      "summary": "废弃教堂场景，展示建筑结构、材质细节与光影氛围。",
       "role": "",
       "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "panzer-iv",
+      "title": "PANZER IV 坦克",
+      "category": "3d",
+      "summary": "二战坦克硬表面模型，展示结构建模与材质制作。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "game-ui",
+      "title": "游戏界面设计",
+      "category": "ui",
+      "summary": "游戏界面方案，展示界面布局、交互流程与视觉规范。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "board-game-skins",
+      "title": "棋盘与棋子皮肤",
+      "category": "2d",
+      "summary": "棋盘与棋子视觉设计，展示主题风格和成套皮肤方案。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "character-concept",
+      "title": "角色概念设计",
+      "category": "2d",
+      "summary": "角色概念设计，展示造型探索、服饰搭配与视觉设定。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "promotional-visuals",
+      "title": "宣传视觉设计",
+      "category": "2d",
+      "summary": "游戏宣传视觉作品，展示主题构图、色彩和版式设计。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
       "cover": "",
       "gallery": [],
       "demo": ""
