@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="童天翼的UI设计与3D游戏美术作品集">
+<meta name="theme-color" content="#0f0e13">
+<title>童天翼 · 个人作品集</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">跳到作品</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" id="brand-name" href="#home">童天翼</a>
+    <nav aria-label="主导航"><a class="nav-link" href="#home">首页</a><a class="nav-link" href="#work">作品</a><a class="nav-link" href="#experience">个人经历</a><a class="nav-link" href="#games">游戏经历</a><a class="nav-link" href="#about">关于我</a></nav>
+  </div>
+</header>
+<main id="home">
+  <section class="hero" aria-labelledby="main-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="main-title">童天翼</h1>
+        <p class="hero-description"><span>UI设计/3D游戏美术</span><span aria-hidden="true"> · </span><span id="hero-description">作品集合集</span></p>
+        <a class="outline hero-action" href="#work">浏览作品</a>
+      </div>
+    </div>
+  </section>
+  <section id="work" class="wrap work">
+    <div class="section-heading">
+      <h2>作品集</h2>
+      <div class="filters" aria-label="按类别筛选">
+        <button type="button" aria-pressed="true" data-category="all">全部</button>
+        <button type="button" aria-pressed="false" data-category="ui">游戏 UI</button>
+        <button type="button" aria-pressed="false" data-category="3d">3D 美术</button>
+        <button type="button" aria-pressed="false" data-category="2d">2D 设计</button>
+      </div>
+    </div>
+    <div id="projects" class="project-groups" aria-live="polite"></div>
+  </section>
+  <section id="experience" class="experience-section">
+    <div class="wrap">
+      <div class="section-intro"><span class="eyebrow">经历</span><h2>个人经历</h2></div>
+      <div id="experience-groups" class="experience-groups"></div>
+    </div>
+  </section>
+  <section id="games" class="wrap games-section">
+    <div class="section-intro"><span class="eyebrow">游戏</span><h2>游戏经历</h2></div>
+    <div id="game-list" class="game-list"></div>
+  </section>
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <h2>关于我</h2>
+      <div><p id="bio" hidden></p><div id="contact" class="contact"></div></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><span id="footer-name">童天翼 · 个人作品集</span><a href="#home">返回顶部</a></footer>
+
+<dialog id="detail" class="dialog detail" aria-labelledby="detail-title">
+  <div class="dialog-bar"><button class="outline close" type="button" aria-label="关闭项目详情">关闭</button></div>
+  <div id="detail-content"></div>
+</dialog>
+<dialog id="workspace" class="dialog editor" aria-labelledby="editor-title">
+  <div class="dialog-bar"><button class="outline close" type="button" aria-label="关闭作品管理">关闭</button></div>
+  <h2 id="editor-title">作品管理</h2>
+  <p class="muted">改动保存在当前浏览器。导出内容文件可备份草稿，也可用于更新网站版本。</p>
+  <div class="editor-switch">
+    <button type="button" class="primary" id="new-project">新增作品</button>
+    <button type="button" class="outline" id="edit-profile">编辑个人资料</button>
+    <button type="button" class="outline" id="export">导出内容文件</button>
+    <button type="button" class="outline" id="import">导入内容文件</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </div>
+  <p id="notice" class="notice" role="status"></p>
+  <div id="editor-list" class="editor-list"></div>
+  <form id="profile-form" hidden>
+    <label>显示名称<input name="name" required maxlength="40"></label>
+    <label>首页简介<input name="subtitle" required maxlength="100"></label>
+    <label>关于我<textarea name="bio" rows="4" maxlength="800"></textarea></label>
+    <div class="field-pair"><label>邮箱<input type="email" name="email"></label><label>电话<input type="tel" name="phone"></label></div>
+    <label>简历链接<input type="url" name="resume" placeholder="https://…"></label>
+    <button class="primary" type="submit">保存资料</button>
+  </form>
+  <form id="project-form" hidden>
+    <h3 id="project-form-title">新增作品</h3>
+    <div class="field-pair"><label>作品名称<input name="title" required maxlength="100"></label>
+    <label>类别<select name="category"><option value="ui">游戏 UI</option><option value="3d">3D 美术</option><option value="2d">2D 设计</option></select></label></div>
+    <label>卡片简介<input name="summary" required maxlength="160"></label>
+    <div class="field-pair"><label>我的职责<input name="role" maxlength="160"></label><label>使用工具<input name="tools" maxlength="160"></label></div>
+    <label>封面图片<input name="coverFile" type="file" accept="image/*"></label>
+    <label>封面链接<input name="cover" maxlength="2048" placeholder="https://…"></label>
+    <label>展示图片链接<textarea name="gallery" rows="3" placeholder="每行一个图片链接"></textarea></label>
+    <label>视频 / 演示链接<input name="demo" type="url" placeholder="https://…"></label>
+    <label>项目背景<textarea name="background" rows="3" maxlength="2000"></textarea></label>
+    <label>设计或制作过程<textarea name="process" rows="3" maxlength="2000"></textarea></label>
+    <label>成果与反思<textarea name="result" rows="3" maxlength="2000"></textarea></label>
+    <div class="form-actions"><button class="primary" type="submit">保存作品</button><button class="outline" type="button" id="remove-project" hidden>移除作品</button></div>
+  </form>
+</dialog>
+</body>
+</html>
