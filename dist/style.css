@@ -39,8 +39,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .outline:hover { background: var(--hover); border-color: var(--accent); }
 .primary { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--ink); border: 1px solid transparent; }
 .primary:hover { background: var(--accent-hover); }
-.hero { background: var(--bg); }
-.hero-grid { min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); display: grid; place-items: center; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
+.hero-illustration { position: absolute; z-index: -1; inset: auto 0 0; height: clamp(220px, 30vw, 320px); color: #b7c3cf; opacity: .4; pointer-events: none; }
+.city-line { display: block; width: 100%; height: 100%; }
+.hero-walker { position: absolute; left: -48px; bottom: clamp(10px, 4vw, 42px); width: 34px; height: 64px; color: var(--accent); animation: walk-across 21s linear infinite; }
+.walker-body { animation: walker-bob .35s ease-in-out infinite alternate; }
+.walker-leg-front { transform-box: view-box; transform-origin: 24px 49px; animation: walk-swing .36s ease-in-out infinite alternate; }
+.walker-leg-back { transform-box: view-box; transform-origin: 24px 49px; animation: walk-swing .36s ease-in-out infinite alternate-reverse; }
+.walker-arm-front { transform-box: view-box; transform-origin: 24px 28px; animation: walk-swing .36s ease-in-out infinite alternate; }
+.walker-arm-back { transform-box: view-box; transform-origin: 24px 28px; animation: walk-swing .36s ease-in-out infinite alternate-reverse; }
+@keyframes walk-across { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 96px)); } }
+@keyframes walk-bob { to { transform: translateY(-2px); } }
+@keyframes walk-swing { to { transform: rotate(19deg); } }
+.hero-grid { position: relative; z-index: 1; min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); display: grid; place-items: center; }
 .hero-copy { width: min(100%, 48rem); padding-block: 48px; text-align: center; }
 h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 3.4rem); line-height: 1.15; letter-spacing: -.035em; font-weight: 800; overflow-wrap: anywhere; }
 .hero-description { margin: 1.15rem 0 2rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); }
@@ -188,5 +199,5 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.03em; margin: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
