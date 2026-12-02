@@ -1,6 +1,6 @@
 const labels = { ui: '游戏 UI', '3d': '3D 美术', '2d': '2D 设计' };
 const storageKey = 'huiyi-portfolio-draft-v1';
-const draftVersion = 4;
+const draftVersion = 5;
 const query = selector => document.querySelector(selector);
 const projectList = query('#projects');
 const detail = query('#detail');
@@ -257,12 +257,12 @@ function renderGames() {
     card.append(number, copy, element('span', 'game-playtime', game.playtime));
     return card;
   }));
-  container.scrollLeft = 0;
+  container.scrollTop = 0;
 }
 
 document.querySelectorAll('.game-scroll').forEach(button => {
   button.addEventListener('click', () => {
-    query('#game-list').scrollBy({ left: button.dataset.direction === '1' ? 360 : -360, behavior: 'smooth' });
+    query('#game-list').scrollBy({ top: button.dataset.direction === '1' ? 360 : -360, behavior: 'smooth' });
   });
 });
 
@@ -495,6 +495,12 @@ function updateDraftDefaults(draft, published) {
     && legacyProjectIds.every(id => draft.projects.some(project => project.id === id))
     && draft.projects.every(project => !project.role && !project.tools && !project.background && !project.process && !project.result && !project.cover && !project.gallery.length && !project.demo);
   if (isLegacyProjects) draft.projects = published.projects;
+  const previousPromotionalCard = draft.projects.find(project => project.id === 'promotional-visuals');
+  if (previousPromotionalCard?.title === '宣传视觉设计' && previousPromotionalCard.summary === '游戏宣传视觉作品，展示主题构图、色彩和版式设计。') {
+    previousPromotionalCard.title = '按钮设计';
+    previousPromotionalCard.category = 'ui';
+    previousPromotionalCard.summary = '游戏按钮视觉设计，展示常态、悬停、按下等状态与交互反馈。';
+  }
   if (!draft.experiences.length) draft.experiences = published.experiences;
   const missingGames = published.games.filter(game => !draft.games.some(item => item.title === game.title));
   draft.games.push(...missingGames);
