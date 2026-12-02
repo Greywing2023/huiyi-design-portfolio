@@ -1,9 +1,9 @@
 const labels = { ui: '游戏 UI', '3d': '3D 美术', '2d': '2D 设计' };
 const storageKey = 'huiyi-portfolio-draft-v1';
-const draftVersion = 6;
+const draftVersion = 7;
 const query = selector => document.querySelector(selector);
 const projectList = query('#projects');
-const detail = query('#detail');
+const projectView = query('#project-view');
 const workspace = query('#workspace');
 const editorList = query('#editor-list');
 const profileForm = query('#profile-form');
@@ -62,6 +62,7 @@ function parsePortfolio(content) {
       background: textValue(project.background), process: textValue(project.process), result: textValue(project.result),
       cover: imageLink(project.cover),
       gallery: Array.isArray(project.gallery) ? project.gallery.map(imageLink).filter(Boolean) : [],
+      model: webLink(project.model),
       demo: webLink(project.demo)
     };
   });
@@ -146,7 +147,7 @@ function projectCard(project) {
     element('p', '', project.summary)
   );
   button.append(cover(project), copy);
-  button.addEventListener('click', () => showDetail(project));
+  button.addEventListener('click', () => openProjectPage(project));
   const edit = element('button', 'outline project-edit');
   edit.type = 'button';
   edit.title = '编辑作品';
@@ -266,37 +267,103 @@ document.querySelectorAll('.game-scroll').forEach(button => {
   });
 });
 
-function showDetail(project) {
-  const title = element('h2', '', project.title);
-  title.id = 'detail-title';
-  const content = query('#detail-content');
-  content.replaceChildren(element('span', 'category', labels[project.category]), title, element('p', '', project.summary), cover(project));
-  const metadata = element('dl');
+function sketchfabEmbedUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!['sketchfab.com', 'www.sketchfab.com'].includes(url.hostname)) return '';
+    const id = url.pathname.match(/([a-f\d]{32})(?:\/embed)?\/?$/i)?.[1];
+    return id ? `https://sketchfab.com/models/${id}/embed` : '';
+  } catch {
+    return '';
+  }
+}
+
+function openProjectPage(project) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('project', project.id);
+  history.pushState({ projectId: project.id }, '', url.pathname + url.search + url.hash);
+  renderProjectPage(project.id);
+  window.scrollTo(0, 0);
+}
+
+function renderProjectPageFromLocation() {
+  const id = new URLSearchParams(window.location.search).get('project');
+  if (!id) {
+    document.body.classList.remove('page-project-mode');
+    projectView.hidden = true;
+    if (portfolio) document.title = portfolio.profile.name + ' · 个人作品集';
+    return;
+  }
+  if (portfolio.projects.some(project => project.id === id)) {
+    renderProjectPage(id);
+    return;
+  }
+  document.body.classList.remove('page-project-mode');
+  projectView.hidden = true;
+}
+
+function renderProjectPage(id) {
+  const project = portfolio.projects.find(item => item.id === id);
+  if (!project) return;
+  document.body.classList.add('page-project-mode');
+  projectView.hidden = false;
+  document.title = project.title + ' · ' + portfolio.profile.name;
+  query('#project-page-category').textContent = labels[project.category];
+  query('#project-page-title').textContent = project.title;
+  query('#project-page-summary').textContent = project.summary;
+
+  const media = query('#project-page-media');
+  media.replaceChildren();
+  const embedUrl = sketchfabEmbedUrl(project.model);
+  if (embedUrl) {
+    const frame = element('div', 'project-model');
+    const iframe = element('iframe');
+    iframe.src = embedUrl;
+    iframe.title = project.title + ' 3D 模型';
+    iframe.loading = 'lazy';
+    iframe.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+    iframe.allowFullscreen = true;
+    frame.append(iframe);
+    media.append(frame);
+  }
+  const imageUrls = [project.cover, ...project.gallery].filter(Boolean);
+  imageUrls.forEach((src, index) => {
+    const image = element('img');
+    image.src = src;
+    image.alt = project.title + (index ? ' 展示图 ' + index : ' 封面');
+    image.loading = 'lazy';
+    media.append(image);
+  });
+
+  const details = query('#project-page-details');
+  details.replaceChildren();
+  if (!imageUrls.length && !embedUrl) {
+    details.append(element('p', 'project-page-empty', '这个项目还没有添加模型或展示图片。点击“编辑项目与添加内容”，上传封面与展示图片，也可以填写 Sketchfab 模型链接。'));
+  }
+  const metadata = element('dl', 'project-metadata');
   for (const [label, value] of [['我的职责', project.role], ['使用工具', project.tools]]) {
     if (value) metadata.append(element('dt', '', label), element('dd', '', value));
   }
-  if (metadata.childElementCount) content.append(metadata);
-  if (project.demo) content.append(externalLink('观看视频 / 演示', project.demo));
+  if (metadata.childElementCount) details.append(metadata);
+  if (project.model && !embedUrl) details.append(externalLink('打开 3D 模型链接', project.model));
+  if (project.demo) details.append(externalLink('观看视频 / 演示', project.demo));
   for (const [label, value] of [['项目背景', project.background], ['设计与制作', project.process], ['成果与反思', project.result]]) {
     if (!value) continue;
-    const section = element('section', 'detail-section');
-    section.append(element('h3', '', label), element('p', '', value));
-    content.append(section);
+    const section = element('section', 'project-detail-section');
+    section.append(element('h2', '', label), element('p', '', value));
+    details.append(section);
   }
-  if (project.gallery.length) {
-    const gallery = element('div', 'gallery');
-    project.gallery.forEach((src, index) => {
-      const image = element('img');
-      image.alt = project.title + ' 展示图 ' + (index + 1);
-      image.loading = 'lazy';
-      image.src = src;
-      gallery.append(image);
-    });
-    content.append(gallery);
-  }
-  detail.showModal();
-  detail.scrollTop = 0;
+  query('#project-page-edit').onclick = () => openEditor(project);
 }
+
+query('#project-back').addEventListener('click', () => {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('project');
+  history.pushState({}, '', url.pathname + url.search + url.hash);
+  renderProjectPageFromLocation();
+  window.scrollTo(0, 0);
+});
+window.addEventListener('popstate', renderProjectPageFromLocation);
 
 function renderEditorList() {
   editorList.replaceChildren(...portfolio.projects.map(project => {
@@ -318,6 +385,7 @@ function save(content) {
     localStorage.setItem(storageKey, JSON.stringify({ ...clean, version: draftVersion }));
     portfolio = clean;
     renderPortfolio();
+    renderProjectPageFromLocation();
     return true;
   } catch (error) {
     notify(error.name === 'QuotaExceededError'
@@ -331,12 +399,12 @@ function editProject(project) {
   editedId = project?.id ?? null;
   projectForm.reset();
   if (project) {
-    for (const field of ['title', 'category', 'summary', 'role', 'tools', 'background', 'process', 'result', 'demo']) {
+    for (const field of ['title', 'category', 'summary', 'role', 'tools', 'background', 'process', 'result', 'model', 'demo']) {
       projectForm.elements[field].value = project[field];
     }
     projectForm.elements.cover.value = project.cover.startsWith('data:') ? '' : project.cover;
     projectForm.elements.cover.placeholder = project.cover.startsWith('data:') ? '当前已上传封面，留空可保留' : 'https://…';
-    projectForm.elements.gallery.value = project.gallery.join('\n');
+    projectForm.elements.gallery.value = project.gallery.filter(src => !src.startsWith('data:')).join('\n');
   } else {
     projectForm.elements.cover.placeholder = 'https://…';
   }
@@ -416,16 +484,21 @@ projectForm.addEventListener('submit', async event => {
   const submit = event.submitter;
   if (submit) submit.disabled = true;
   try {
-    const gallery = fields.gallery.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-    if (gallery.some(link => !imageLink(link)) || (fields.cover.trim() && !imageLink(fields.cover.trim()))) {
+    const galleryUrls = fields.gallery.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    if (galleryUrls.some(link => !imageLink(link)) || (fields.cover.trim() && !imageLink(fields.cover.trim())) || (fields.model.trim() && !webLink(fields.model.trim()))) {
       notify('请输入有效的图片链接。');
       return;
     }
     const uploaded = fields.coverFile.size ? await readCover(fields.coverFile) : '';
     const previousUpload = existing?.cover.startsWith('data:') ? existing.cover : '';
+    const galleryFiles = Array.from(projectForm.elements.galleryFiles.files);
+    const uploadedGallery = await Promise.all(galleryFiles.map(readCover));
+    const previousGalleryUploads = existing?.gallery.filter(src => src.startsWith('data:')) ?? [];
+    const gallery = [...galleryUrls, ...previousGalleryUploads, ...uploadedGallery];
     const project = {
       ...fields, id: existing?.id ?? crypto.randomUUID(),
-      cover: uploaded || fields.cover.trim() || previousUpload, gallery
+      cover: uploaded || fields.cover.trim() || previousUpload, gallery,
+      model: webLink(fields.model)
     };
     const projects = existing
       ? portfolio.projects.map(item => item.id === existing.id ? project : item)
@@ -530,6 +603,7 @@ async function initialize() {
     }
   }
   renderPortfolio();
+  renderProjectPageFromLocation();
 }
 
 await initialize();
