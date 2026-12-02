@@ -16,6 +16,12 @@
     },
     {
       "type": "education",
+      "period": "2015.09 — 2018.06",
+      "organization": "春晖中学",
+      "role": "高中学历"
+    },
+    {
+      "type": "education",
       "period": "2020.06 — 2024.02",
       "organization": "新南威尔士大学",
       "role": "设计本科"
@@ -41,9 +47,94 @@
   ],
   "games": [
     {
+      "title": "刺客信条：奥德赛",
+      "playtime": "130+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "刺客信条：大革命",
+      "playtime": "120+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "刺客信条：黑旗",
+      "playtime": "200+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "空洞骑士",
+      "playtime": "80+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "空洞骑士：丝之歌",
+      "playtime": "50+ 小时",
+      "note": ""
+    },
+    {
+      "title": "对马岛之魂",
+      "playtime": "80+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "塞尔达传说",
+      "playtime": "200+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "塞尔达传说：王国之泪",
+      "playtime": "120+ 小时",
+      "note": "通关"
+    },
+    {
       "title": "黑神话：悟空",
       "playtime": "120+ 小时",
       "note": "全成就通关"
+    },
+    {
+      "title": "玛特的寻猫游戏",
+      "playtime": "80+ 小时",
+      "note": "全成就通关"
+    },
+    {
+      "title": "明日方舟",
+      "playtime": "活跃 7 年+",
+      "note": ""
+    },
+    {
+      "title": "明日方舟：终末地",
+      "playtime": "活跃半年+",
+      "note": ""
+    },
+    {
+      "title": "原神",
+      "playtime": "活跃 5 年",
+      "note": ""
+    },
+    {
+      "title": "崩坏：星穹铁道",
+      "playtime": "活跃 3 年+",
+      "note": ""
+    },
+    {
+      "title": "崩坏三",
+      "playtime": "活跃 1 年+",
+      "note": ""
+    },
+    {
+      "title": "Fate/Grand Order",
+      "playtime": "活跃 2 年+",
+      "note": ""
+    },
+    {
+      "title": "碧蓝航线",
+      "playtime": "活跃 2 年+",
+      "note": ""
+    },
+    {
+      "title": "战舰少女R",
+      "playtime": "活跃 5 年+",
+      "note": ""
     },
     {
       "title": "永劫无间",
@@ -51,9 +142,59 @@
       "note": ""
     },
     {
-      "title": "空洞骑士",
-      "playtime": "80+ 小时",
+      "title": "和平精英",
+      "playtime": "活跃 3 年+",
+      "note": ""
+    },
+    {
+      "title": "战舰联盟",
+      "playtime": "活跃 1 年+",
+      "note": ""
+    },
+    {
+      "title": "战舰世界",
+      "playtime": "活跃 2 年+",
+      "note": ""
+    },
+    {
+      "title": "怪物猎人：世界",
+      "playtime": "10+ 小时",
+      "note": ""
+    },
+    {
+      "title": "只狼：影逝二度",
+      "playtime": "50+ 小时",
+      "note": ""
+    },
+    {
+      "title": "王者荣耀",
+      "playtime": "活跃 8 年+",
+      "note": ""
+    },
+    {
+      "title": "火影忍者",
+      "playtime": "活跃 5 年+",
+      "note": ""
+    },
+    {
+      "title": "金铲铲之战",
+      "playtime": "活跃 3 年+",
+      "note": ""
+    },
+    {
+      "title": "全面战争模拟器",
+      "playtime": "20+ 小时",
       "note": "通关"
+    },
+    {
+      "title": "链在一起",
+      "playtime": "5+ 小时",
+      "note": "通关"
+    },
+    {
+      "title": "影之刃零",
+      "playtime": "50+ 小时",
+      "note": "全成就通关"
     }
   ],
   "projects": [
@@ -157,9 +298,9 @@
     },
     {
       "id": "promotional-visuals",
-      "title": "宣传视觉设计",
-      "category": "2d",
-      "summary": "游戏宣传视觉作品，展示主题构图、色彩和版式设计。",
+      "title": "按钮设计",
+      "category": "ui",
+      "summary": "游戏按钮视觉设计，展示常态、悬停、按下等状态与交互反馈。",
       "role": "",
       "tools": "",
       "background": "",
