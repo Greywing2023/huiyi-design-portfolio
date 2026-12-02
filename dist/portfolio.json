@@ -16,15 +16,15 @@
     },
     {
       "type": "education",
-      "period": "2015.09 — 2018.06",
-      "organization": "春晖中学",
-      "role": "高中学历"
-    },
-    {
-      "type": "education",
       "period": "2020.06 — 2024.02",
       "organization": "新南威尔士大学",
       "role": "设计本科"
+    },
+    {
+      "type": "education",
+      "period": "2015.09 — 2018.06",
+      "organization": "春晖中学",
+      "role": "高中学历"
     },
     {
       "type": "internship",
