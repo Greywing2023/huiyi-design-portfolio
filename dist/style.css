@@ -40,15 +40,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .primary { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--ink); border: 1px solid transparent; }
 .primary:hover { background: var(--accent-hover); }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
-.hero-illustration { position: absolute; z-index: -1; inset: auto 0 0; height: clamp(220px, 30vw, 320px); color: #b7c3cf; opacity: .4; pointer-events: none; }
-.city-line { display: block; width: 100%; height: 100%; }
-.hero-walker { position: absolute; left: -48px; bottom: clamp(10px, 4vw, 42px); width: 34px; height: 64px; color: var(--accent); animation: walk-across 21s linear infinite; }
+.hero-illustration { position: absolute; z-index: -1; inset: auto 0 0; height: clamp(90px, 22.222vw, 320px); overflow: hidden; color: #b7c3cf; opacity: .4; pointer-events: none; }
+.city-line { position: absolute; top: 0; left: 0; display: block; width: 600vw; max-width: none; height: 100%; animation: city-drift 78s linear infinite; }
+.hero-walker { position: absolute; left: 50%; bottom: 12.8%; width: 34px; height: 64px; color: var(--accent); transform: translateX(-50%); }
 .walker-body { animation: walker-bob .35s ease-in-out infinite alternate; }
 .walker-leg-front { transform-box: view-box; transform-origin: 24px 49px; animation: walk-swing .36s ease-in-out infinite alternate; }
 .walker-leg-back { transform-box: view-box; transform-origin: 24px 49px; animation: walk-swing .36s ease-in-out infinite alternate-reverse; }
 .walker-arm-front { transform-box: view-box; transform-origin: 24px 28px; animation: walk-swing .36s ease-in-out infinite alternate; }
 .walker-arm-back { transform-box: view-box; transform-origin: 24px 28px; animation: walk-swing .36s ease-in-out infinite alternate-reverse; }
-@keyframes walk-across { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 96px)); } }
+@keyframes city-drift { to { transform: translateX(-50%); } }
 @keyframes walk-bob { to { transform: translateY(-2px); } }
 @keyframes walk-swing { to { transform: rotate(19deg); } }
 .hero-grid { position: relative; z-index: 1; min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); display: grid; place-items: center; }
@@ -129,11 +129,11 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.03em; margin: 0;
 .game-note { margin: .35rem 0 0; color: var(--muted); line-height: 1.5; }
 .game-playtime { justify-self: end; padding: .48rem .7rem; border: 1px solid #80cce84d; border-radius: 7px; color: var(--accent); background: #80cce810; font-size: .88rem; font-weight: 650; white-space: nowrap; }
 .about { padding-block: 64px 76px; background: var(--bg); }
-.about-grid { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
+.about-grid { --contact-gap: clamp(16px, 2vw, 32px); display: flex; align-items: center; gap: var(--contact-gap); }
 .about-grid > h2 { flex: 0 0 auto; }
 .about p { color: var(--muted); margin: .24rem 0 0; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .contact a { overflow-wrap: anywhere; }
-.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 0; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--contact-gap); margin-top: 0; }
 .contact-link { display: inline-flex; align-items: center; gap: .55rem; padding: .25rem 0; border: 0; color: var(--muted); background: transparent; }
 .contact-link:hover { color: var(--accent); }
 .contact-icon { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
@@ -181,7 +181,7 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.03em; margin: 0;
   .work { padding-block: 35px 47px; }
   .experience-section, .games-section { padding-block: 46px 52px; }
   .about-grid { align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-  .contact { gap: 8px 14px; }
+  .contact { gap: var(--contact-gap); }
   .experience-groups { grid-template-columns: minmax(0, 1fr); }
   .experience-groups { gap: 30px; }
   .section-intro { margin-bottom: 22px; }
