@@ -1,6 +1,6 @@
 const labels = { ui: '游戏 UI', '3d': '3D 美术', '2d': '2D 设计' };
 const storageKey = 'huiyi-portfolio-draft-v1';
-const draftVersion = 5;
+const draftVersion = 6;
 const query = selector => document.querySelector(selector);
 const projectList = query('#projects');
 const detail = query('#detail');
@@ -178,7 +178,7 @@ function externalLink(label, href) {
 }
 
 function contactLink(kind, visibleText, href, accessibleName) {
-  const link = element('a', 'outline contact-link');
+  const link = element('a', 'contact-link');
   link.href = href;
   link.setAttribute('aria-label', accessibleName);
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -502,6 +502,9 @@ function updateDraftDefaults(draft, published) {
     previousPromotionalCard.summary = '游戏按钮视觉设计，展示常态、悬停、按下等状态与交互反馈。';
   }
   if (!draft.experiences.length) draft.experiences = published.experiences;
+  const addedExperiences = published.experiences.filter(item => item.organization === '春晖中学'
+    && !draft.experiences.some(existing => existing.organization === item.organization && existing.period === item.period));
+  draft.experiences.push(...addedExperiences);
   const missingGames = published.games.filter(game => !draft.games.some(item => item.title === game.title));
   draft.games.push(...missingGames);
 }
