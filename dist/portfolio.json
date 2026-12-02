@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "name": "童天翼",
+    "subtitle": "作品集合集",
+    "bio": "",
+    "email": "1521181319@qq.com",
+    "resume": "",
+    "phone": "15067535396"
+  },
+  "experiences": [
+    { "type": "education", "period": "2025.09 — 2026.10", "organization": "英国提赛德大学", "role": "3D 游戏艺术硕士" },
+    { "type": "education", "period": "2020.06 — 2024.02", "organization": "新南威尔士大学", "role": "设计本科" },
+    { "type": "internship", "period": "2025.06 — 2025.08", "organization": "杭州蓝比星科技有限公司", "role": "设计师助理" },
+    { "type": "internship", "period": "2025.03 — 2025.06", "organization": "杭州每日给力科技有限公司", "role": "2D 角色形象设计" },
+    { "type": "internship", "period": "2024.01 — 2024.09", "organization": "浙江秀和传媒集团有限公司", "role": "开发组策划" }
+  ],
+  "games": [
+    { "title": "黑神话：悟空", "playtime": "120+ 小时", "note": "全成就通关" },
+    { "title": "永劫无间", "playtime": "400+ 小时", "note": "" }
+  ],
+  "projects": [
+    {
+      "id": "game-ui",
+      "title": "UI设计项目",
+      "category": "ui",
+      "summary": "用于展示界面方案、交互流程与视觉规范。",
+      "role": "",
+      "tools": "",
+      "background": "",
+      "process": "",
+      "result": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "environment-art",
+      "title": "3D游戏项目",
+      "category": "3d",
+      "summary": "用于展示场景搭建、材质与光照。",
+      "role": "",
+      "tools": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    },
+    {
+      "id": "visual-development",
+      "title": "其他项目",
+      "category": "2d",
+      "summary": "用于展示角色、服饰与道具的设计过程。",
+      "role": "",
+      "tools": "",
+      "cover": "",
+      "gallery": [],
+      "demo": ""
+    }
+  ]
+}
