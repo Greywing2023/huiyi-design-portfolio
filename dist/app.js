@@ -1,6 +1,6 @@
 const labels = { ui: '游戏 UI', '3d': '3D 美术', '2d': '2D 设计' };
 const storageKey = 'huiyi-portfolio-draft-v1';
-const draftVersion = 3;
+const draftVersion = 4;
 const query = selector => document.querySelector(selector);
 const projectList = query('#projects');
 const detail = query('#detail');
@@ -177,6 +177,29 @@ function externalLink(label, href) {
   return link;
 }
 
+function contactLink(kind, visibleText, href, accessibleName) {
+  const link = element('a', 'outline contact-link');
+  link.href = href;
+  link.setAttribute('aria-label', accessibleName);
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('focusable', 'false');
+  icon.classList.add('contact-icon');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', kind === 'email'
+    ? 'M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7'
+    : 'M7.2 3.5h2.6l1.3 4-1.7 1.5a15 15 0 0 0 5.6 5.6l1.5-1.7 4 1.3v2.6a2 2 0 0 1-2 2A16.5 16.5 0 0 1 5.2 5.5a2 2 0 0 1 2-2z');
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '1.7');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  icon.append(path);
+  link.append(icon, document.createTextNode(visibleText));
+  return link;
+}
+
 function renderPortfolio() {
   const { profile } = portfolio;
   document.title = profile.name + ' · 个人作品集';
@@ -189,9 +212,9 @@ function renderPortfolio() {
   query('#footer-name').textContent = document.title;
   const contact = query('#contact');
   contact.replaceChildren();
-  if (/^[^@\s?&#]+@[^@\s?&#]+$/.test(profile.email)) contact.append(externalLink('邮箱 ' + profile.email, 'mailto:' + profile.email));
-  const dialNumber = profile.phone.replace(/[\s().-]/g, '');
-  if (/^\+?\d{5,15}$/.test(dialNumber)) contact.append(externalLink('电话 ' + profile.phone, 'tel:' + dialNumber));
+  if (/^[^@\s?&#]+@[^@\s?&#]+$/.test(profile.email)) contact.append(contactLink('email', profile.email, 'mailto:' + profile.email, '邮箱 ' + profile.email));
+  const phoneNumber = profile.phone.replace(/[\s().-]/g, '').replace(/^\+?86/, '');
+  if (/^\d{5,15}$/.test(phoneNumber)) contact.append(contactLink('phone', '+86 ' + phoneNumber, 'tel:+86' + phoneNumber, '电话 +86 ' + phoneNumber));
   if (profile.resume) contact.append(externalLink('查看简历', profile.resume));
   renderProjects();
   renderExperiences();
@@ -234,7 +257,14 @@ function renderGames() {
     card.append(number, copy, element('span', 'game-playtime', game.playtime));
     return card;
   }));
+  container.scrollLeft = 0;
 }
+
+document.querySelectorAll('.game-scroll').forEach(button => {
+  button.addEventListener('click', () => {
+    query('#game-list').scrollBy({ left: button.dataset.direction === '1' ? 360 : -360, behavior: 'smooth' });
+  });
+});
 
 function showDetail(project) {
   const title = element('h2', '', project.title);
@@ -460,16 +490,14 @@ function updateDraftDefaults(draft, published) {
   for (const [field, value] of Object.entries(previousProfile)) {
     if (draft.profile[field] === value) draft.profile[field] = published.profile[field];
   }
-  const previousTitles = {
-    'game-ui': '游戏 UI 项目', 'environment-art': '3D 场景项目', 'visual-development': '2D 视觉设定项目'
-  };
-  for (const project of draft.projects) {
-    if (project.title !== previousTitles[project.id]) continue;
-    const updated = published.projects.find(item => item.id === project.id);
-    if (updated) project.title = updated.title;
-  }
+  const legacyProjectIds = ['game-ui', 'environment-art', 'visual-development'];
+  const isLegacyProjects = draft.projects.length === 3
+    && legacyProjectIds.every(id => draft.projects.some(project => project.id === id))
+    && draft.projects.every(project => !project.role && !project.tools && !project.background && !project.process && !project.result && !project.cover && !project.gallery.length && !project.demo);
+  if (isLegacyProjects) draft.projects = published.projects;
   if (!draft.experiences.length) draft.experiences = published.experiences;
-  if (!draft.games.length) draft.games = published.games;
+  const missingGames = published.games.filter(game => !draft.games.some(item => item.title === game.title));
+  draft.games.push(...missingGames);
 }
 
 async function initialize() {
